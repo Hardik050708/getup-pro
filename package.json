@@ -1,0 +1,8 @@
+{
+  "name": "getup-pro",
+  "version": "0.2.0",
+  "private": true,
+  "description": "RDash-style browser-local construction project workspace with interactive data and workflow documentation",
+  "scripts": {"start": "node server.cjs", "test": "node check.cjs"},
+  "repository": {"type":"git", "url":"https://github.com/Hardik050708/getup-pro.git"}
+}

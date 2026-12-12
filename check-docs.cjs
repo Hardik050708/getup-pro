@@ -1,0 +1,22 @@
+const assert=require('node:assert/strict');
+const fs=require('node:fs');
+const path=require('node:path');
+const vm=require('node:vm');
+const root=__dirname;
+const card=JSON.parse(fs.readFileSync(path.join(root,'dist/data-card.json'),'utf8'));
+assert.equal(card.provenance.seed_projects,3);
+assert.equal(card.storage.files.max_file_bytes,10*1024*1024);
+assert.equal(card.entities.length,8);
+assert.equal(new Set(card.entities.map(e=>e.key)).size,card.entities.length);
+for(const e of card.entities){assert.ok(e.name&&e.description&&e.fields.length&&e.example);}
+const script=fs.readFileSync(path.join(root,'dist/about.js'),'utf8');
+const context=vm.createContext({});
+vm.runInContext(script.slice(0,script.indexOf('const $=')),context);
+assert.equal(vm.runInContext('Object.keys(flows).length',context),3);
+assert.equal(vm.runInContext('Object.values(flows).every(f=>f.summary&&f.steps.length===6&&f.steps.every(s=>s.length===5&&s.every(Boolean)))',context),true);
+const html=fs.readFileSync(path.join(root,'dist/about.html'),'utf8');
+for(const asset of ['about.css','about.js','data-card.json','workflow.svg','README.md','index.html'])assert.ok(fs.existsSync(path.join(root,'dist',asset)),asset+' missing');
+for(const id of ['workflow','data-card','validation','flow-chart','entity-detail','copy-link'])assert.ok(html.includes('id="'+id+'"'));
+assert.ok(fs.readFileSync(path.join(root,'dist/rdash.js'),'utf8').includes('about.html'));
+assert.equal(fs.readFileSync(path.join(root,'README.md'),'utf8'),fs.readFileSync(path.join(root,'dist/README.md'),'utf8'));
+console.log('Passed: data card, schema examples, 18 workflow steps, documentation assets/anchors, app link and README sync.');
