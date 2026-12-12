@@ -232,3 +232,7 @@ Potential user-entered sensitive fields: User-entered names and project contacts
 - Production security/scale audit
 
 [Explore the interactive data card](https://getup-pro-ops-dec12.glazedknot513.chatgpt.site/about.html#data-card)
+
+## CAD preview
+
+OBJ geometry is rendered locally with Three.js. DWG is converted locally to DXF by LibreDWG Web WebAssembly; ASCII DXF is prepared in a worker and rendered with layer controls. Files remain limited to 10 MB and use the same IndexedDB storage. Direct viewer opens are temporary. No CAD file bytes are uploaded to a conversion service. Review only: no CAD editing, native SKP, MTL/textures or shared file storage. The project is GPL-3.0-only; see THIRD_PARTY_NOTICES.md.

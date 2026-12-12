@@ -1,0 +1,37 @@
+[
+  {
+    "name": "NotoSans-Regular.ttf",
+    "url": "https://raw.githubusercontent.com/notofonts/noto-fonts/main/hinted/ttf/NotoSans/NotoSans-Regular.ttf",
+    "sha256": "b85c38ecea8a7cfb39c24e395a4007474fa5a4fc864f6ee33309eb4948d232d5"
+  },
+  {
+    "name": "OFL.txt",
+    "url": "https://raw.githubusercontent.com/notofonts/noto-fonts/main/LICENSE",
+    "sha256": "0dab92d0544f7b233403f14b84a663bdbfa746982eda629e7f4f9ffe1b036feb"
+  },
+  {
+    "name": "libredwg-source-v0.9.11.tar.gz",
+    "url": "https://codeload.github.com/mlightcad/libredwg-web/tar.gz/857217daa0341a87c3462b2c7fe44738fcabb469",
+    "sha256": "90087b01f659ed66ead4ebeca092ff3cf945f7ebc887716657f1d3c138f4d986"
+  },
+  {
+    "name": "dxf-viewer-source-1.0.51.tgz",
+    "url": "https://registry.npmjs.org/dxf-viewer/-/dxf-viewer-1.0.51.tgz",
+    "sha256": "8b72c8e0a6bbc6f1efff1fe3b377fb9865588c3bae8e38d341545335b71db063"
+  },
+  {
+    "name": "jsmn-source.tar.gz",
+    "url": "https://codeload.github.com/zserge/jsmn/tar.gz/85695f3d5903b1cd5b4030efe50db3b4f5f3c928",
+    "sha256": "715610f7fdbaf6aa2d90b1f3d10cc6b9e89cfb58eab74fb4c057b12fd913f993"
+  },
+  {
+    "name": "sample-Line-2000.dwg",
+    "url": "https://raw.githubusercontent.com/mlightcad/libredwg-web/857217daa0341a87c3462b2c7fe44738fcabb469/test/test-data/2000/Line.dwg",
+    "sha256": "358fc09c7c27737ba3b500eac122caee4c83c270f5ccb8a9f7f8f3d4b763d937"
+  },
+  {
+    "name": "fixture-Line-2007.dwg",
+    "url": "https://raw.githubusercontent.com/mlightcad/libredwg-web/857217daa0341a87c3462b2c7fe44738fcabb469/test/test-data/2007/Line.dwg",
+    "sha256": "75ed6e8ad65af25133def49823a33bb8754b6626881d5fa3d9ed5436c4645bde"
+  }
+]

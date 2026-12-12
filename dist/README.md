@@ -11,6 +11,7 @@ The interface follows the reference's white sidebar, red active states, project-
 ## Explore this README
 
 - [Try it locally](#try-it-locally)
+- [Design viewer](#design-viewer)
 - [Product modules](#product-modules)
 - [How the work was done](#how-the-work-was-done)
 - [Workflow charts](#workflow-charts)
@@ -24,11 +25,13 @@ The interface follows the reference's white sidebar, red active states, project-
 
 ## Try it locally
 
-Prerequisites: a modern browser and a recent Node.js LTS release. No packages or API keys are needed to run the app.
+Prerequisites: a modern browser and a recent Node.js LTS release. The CAD viewer requires the pinned npm dependencies and a one-time asset build. No API keys are needed.
 
 ```sh
 git clone https://github.com/Hardik050708/getup-pro.git
 cd getup-pro
+npm ci
+npm run build:viewer
 node server.cjs
 ```
 
@@ -36,11 +39,12 @@ Open [the workspace](http://localhost:4187/) or [the interactive guide](http://l
 
 ```sh
 node check.cjs
+node check-viewer.mjs
 node --check dist/rdash.js
 node --check dist/about.js
 ```
 
-`npm start` and `npm test` are also provided. There is no dependency-install or build step. The static deploy directory is `dist/`.
+`npm start` and `npm test` are also provided. Build the viewer assets before serving a fresh checkout. The build verifies downloaded font/source archive SHA256 hashes. The static deploy directory is `dist/`.
 
 <details>
 <summary><strong>A five-minute demo walkthrough</strong></summary>
@@ -48,7 +52,7 @@ node --check dist/about.js
 1. Open **My Projects**. Select a stage tab or use the column filters.
 2. Open a project name to view **Basic Details** and local project contacts.
 3. Create a **Recce** survey with observations and an assignee.
-4. Under **Design**, upload a small test document. Approve it and download it again.
+4. Under **Design**, upload an OBJ, DWG or ASCII DXF (up to 10 MB). Click **View 3D** or **View 2D**, then approve or download it. The Design Viewer also offers local open and sample designs.
 5. In **BOQ → My Scope**, add a quantity, rate and GST. The final amount updates automatically.
 6. Under **Order**, add a sample vendor order. This creates a record; it sends no order or payment.
 7. Update a scope item's completion in **Work Progress**, then save a daily progress report.
@@ -57,6 +61,21 @@ node --check dist/about.js
 
 </details>
 
+## Design viewer
+
+[Open the live viewer](https://getup-pro-ops-dec12.glazedknot513.chatgpt.site/viewer.html). Designers upload through **Project → Design → Upload File**. Each file row opens a viewer using the same IndexedDB Blob. Opening a local file directly in the viewer is temporary and does not add a project record.
+
+| Format | Implemented review | Boundaries |
+| --- | --- | --- |
+| OBJ | Orbit, pan, zoom, fit, front/top/right views, wireframe, grid, Y/Z up | Geometry only; no MTL or texture loading |
+| ASCII DXF | Model-space 2D rendering, pan, zoom, fit, layer toggles, background | Binary DXF requires an ASCII export |
+| DWG | Local WebAssembly conversion to DXF, then the same 2D review | Unsupported/corrupt drawings may need DXF export |
+| SKP | Export from the designer’s SketchUp software to OBJ first | Native SKP parsing is not included |
+
+Files are limited to 10 MB. Browser WebGL2 support is required. Conversion and DXF preparation use workers with a 45-second timeout per stage. CAD fonts, dimensions, paper layouts, external references, advanced entities and rendering may differ from the authoring application. This is a review viewer; it does not edit drawings or provide authoritative measurements. Uploads remain on the current browser/origin and are not shared with other visitors.
+
+The build scripts and package lock are committed. Generated library bundles, WASM, font and corresponding-source archives are rebuilt into dist/viewer-assets/ and excluded from Git. The live deployment includes them, including downloadable GPL/MPL source and license notices. See [third-party notices](THIRD_PARTY_NOTICES.md).
+
 ## Product modules
 
 | Module | Working behavior | Current boundary |
@@ -64,7 +83,7 @@ node --check dist/about.js
 | My Projects | Stage counts, combined column filters, creation, editing, CSV export | Local records; no team sync |
 | Basic Details | Site/client/stage details and local contacts | Contacts are labels, not account invitations |
 | Recce | Survey name, owner, due date, notes and completion | No mobile survey service |
-| Design | 2D/3D/production categories, actual file storage, approval state, download | Files remain in this browser |
+| Design | 2D/3D/production categories, actual file storage, OBJ 3D and DWG/DXF 2D preview, approval, download | Files remain in this browser |
 | BOQ | Grouped items, quantity/rate/UOM, GST and totals, inline editing | BOM shares the scope table |
 | Order | Local proposals, orders, invoices, payment records, expenses and materials | No live commercial transaction |
 | Work Progress | Scope completion and daily progress reports | Activity Schedule shares the scope view |
@@ -82,7 +101,7 @@ This describes the actual observable workflow and decisions, rather than hidden 
 1. **Inspect the authorized reference.** RDash was viewed in the user's logged-in Edge session. The inventory covered All Projects, project details, Recce, Design, BOQ, vendor orders, Work Progress and Snags. Navigation, labels, columns, stage names, file categories and empty states informed the UI. RDash source code, credentials, private account records and backend implementation were not extracted.
 2. **Set the scope.** Implement an independent frontend with useful local workflows and fictional sample records. Treat live payments, invitations, permissions and collaboration as separate backend work.
 3. **Choose and revise the design.** UI UX Pro Max supplied design/accessibility guidance. The initial generic tracker did not meet the user's fidelity requirement, so the interface was rebuilt around RDash's white/red workspace and data tables. The requested Apple font stack was retained.
-4. **Implement the workflows.** Codex authored dependency-free HTML/CSS/JavaScript. Hash routes connect screens; labeled forms update records; escaped text renders into tables; BOQ math calculates net/GST/final amounts. Records use localStorage and file Blobs use IndexedDB.
+4. **Implement the workflows.** Codex authored HTML/CSS/JavaScript; the added CAD viewer bundles Three.js, DXF Viewer and LibreDWG Web. Hash routes connect screens; labeled forms update records; escaped text renders into tables; BOQ math calculates net/GST/final amounts. Records use localStorage and file Blobs use IndexedDB.
 5. **Verify outputs.** Run syntax checks and assert-based logic tests, then exercise representative workflows through the browser. Check desktop/mobile layout, persistence after reload, calculations and file round-tripping. A downloaded test file's SHA256 matched its source.
 6. **Package and publish.** Keep app source, tests, documentation and design notes in version control. Publish the static `dist/` output through Sites. The user requested public source and a public share link; GitHub publication and Site access are managed separately. Browser records, uploaded files, credentials, caches and third-party tool checkouts are not repository artifacts.
 7. **Document the limits.** Record what was tested, what is only a template-level view, how data is stored and exported, and what is required for production use.
@@ -252,4 +271,4 @@ getup-pro/
 
 ## Known limits
 
-This is a frontend template, not the full RDash product. There is no shared backend, account system, role enforcement, real invitation flow, external notification delivery, live financial execution, or RDash integration. BOM and Activity Schedule currently share adjacent prototype views. No software license has been selected for the repository; public visibility alone does not specify a reuse license.
+This is a frontend template, not the full RDash product. There is no shared backend, account system, role enforcement, real invitation flow, external notification delivery, live financial execution, or RDash integration. BOM and Activity Schedule currently share adjacent prototype views. The project is GPL-3.0-only, selected by the owner to include the LibreDWG Web decoder. See [LICENSE](LICENSE) and [third-party notices](THIRD_PARTY_NOTICES.md).

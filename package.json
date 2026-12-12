@@ -1,8 +1,25 @@
 {
   "name": "getup-pro",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "private": true,
   "description": "RDash-style browser-local construction project workspace with interactive data and workflow documentation",
-  "scripts": {"start": "node server.cjs", "test": "node check.cjs"},
-  "repository": {"type":"git", "url":"https://github.com/Hardik050708/getup-pro.git"}
+  "scripts": {
+    "start": "node server.cjs",
+    "test": "node check.cjs",
+    "build:viewer": "node scripts/build-viewer.mjs",
+    "test:viewer": "node check-viewer.mjs"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Hardik050708/getup-pro.git"
+  },
+  "license": "GPL-3.0-only",
+  "dependencies": {
+    "three": "0.186.1",
+    "dxf-viewer": "1.0.51",
+    "@mlightcad/libredwg-web": "0.9.11"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2"
+  }
 }

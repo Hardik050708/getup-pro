@@ -9,3 +9,6 @@ output/
 tmp/
 *.tar.gz
 *.zip
+
+# Rebuild with npm run build:viewer; includes libraries, WASM and licensed source archives.
+dist/viewer-assets/
